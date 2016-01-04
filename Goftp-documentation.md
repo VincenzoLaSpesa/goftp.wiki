@@ -426,7 +426,15 @@ A standard response in /bin/ls format will line contains
 
 So a regular expression for parsing this format could be:
 
-	([-ld])([-rwx]+)\s{2,}\d+\s(\d|\w+)\s{2,}(\(\?\)|\d+|\w+)\s{2,}(\d+)\s*(\w+\s*\d+\s*\d+\:*\d*)\s(\S+)
+		`([-ld])` +                    //dir,link flags -dbclps
+		`([-rwxs]+)\s+` +              //permissions
+		`\d+\s+` +                     //items count
+		`([\d\w\-]+)\s+` +             //owner
+		`(\(\?\)|[\d\w\-]+)\s+` +      //group
+		`(\d+)\s*` +                   //size
+		`(\w+\s*\d+\s*\d+\:*\d*)\s+` + //date|time
+		`(\S+)`                        /*name*/
+                
 
 that, applied on the sample above, will extract tokens like this:
 
